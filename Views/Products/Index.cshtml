@@ -1,0 +1,51 @@
+@model List<MiniShop.Models.Product>
+
+<h1>Product List</h1>
+
+<form method="get" asp-action="Index" class="mb-3 d-flex gap-2">
+    <input name="search" value="@ViewBag.Search" placeholder="Search products" class="form-control" style="max-width: 300px;" />
+    <button type="submit" class="btn btn-primary">Search</button>
+    @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string) || !string.IsNullOrWhiteSpace(ViewBag.SelectedCategory as string))
+    {
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    }
+</form>
+
+@if (!Model.Any())
+{
+    <p>No products found</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>
+                        <a asp-action="Index" asp-route-category="@product.Category">
+                            @product.Category
+                        </a>
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-info">
+                            Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
